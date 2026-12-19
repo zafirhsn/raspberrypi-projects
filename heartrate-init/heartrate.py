@@ -31,11 +31,12 @@ def initializeSensor():
           sensor.setPulseAmplitudeIR(0x24)   # Medium brightness
 
           print("✅ Manual setup completed")
-      return sensor
 
   except Exception as e:
       print(f"❌ Setup error: {e}")
       print("Trying basic read without full setup...")
+
+  return sensor
 
 
 def find_peaks(data, threshold):
@@ -110,10 +111,11 @@ def blink_led(bpm):
         interval = 60 / bpm
         print(f"Blinking LED at {bpm} BPM ({interval:.2f} seconds per blink)")
         while True:
+            # One on/off cycle per beat, so each half lasts half the interval
             led.on()
-            time.sleep(interval)
+            time.sleep(interval / 2)
             led.off()
-            time.sleep(interval)
+            time.sleep(interval / 2)
     else:
         print("Invalid BPM. LED will not blink.")
 
